@@ -7,6 +7,7 @@ import { HomeScreen } from './screens/HomeScreen'
 import { LeaderboardScreen } from './screens/LeaderboardScreen'
 import { PlansScreen } from './screens/PlansScreen'
 import { GroupsScreen } from './screens/GroupsScreen'
+import { ProfileScreen } from './screens/ProfileScreen'
 
 // Screens that show the bottom nav
 function AppLayout({ screen }: { screen: React.ReactNode }) {
@@ -26,6 +27,15 @@ function AuthLayout({ screen }: { screen: React.ReactNode }) {
   )
 }
 
+// Screens with status bar but no bottom nav (e.g. profile, settings)
+function SubpageLayout({ screen }: { screen: React.ReactNode }) {
+  return (
+    <AppShell showNav={false} showStatusBar>
+      {screen}
+    </AppShell>
+  )
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -40,6 +50,7 @@ export default function App() {
         <Route path="/plans"       element={<AppLayout screen={<PlansScreen />} />} />
         <Route path="/leaderboard" element={<AppLayout screen={<LeaderboardScreen />} />} />
         <Route path="/groups"      element={<AppLayout screen={<GroupsScreen />} />} />
+        <Route path="/profile"     element={<SubpageLayout screen={<ProfileScreen />} />} />
 
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />

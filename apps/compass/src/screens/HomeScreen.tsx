@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+
 import {
   SectionHeader,
   PromoCard,
@@ -15,8 +16,6 @@ import {
   Notification01Icon,
   Dollar01Icon,
   Target01Icon,
-  Cancel01Icon,
-  Logout01Icon,
 } from '@hugeicons/core-free-icons'
 
 // ── Top Bar ───────────────────────────────────────────────────────────────────
@@ -24,7 +23,7 @@ import {
 function TopBar({ onMenuOpen }: { onMenuOpen: () => void }) {
   return (
     <div className="flex items-center justify-between px-space-5 h-[56px] shrink-0" style={{ background: '#EFF2F5' }}>
-      <button type="button" onClick={onMenuOpen} className="w-9 h-9 flex items-center justify-center text-base-800">
+      <button type="button" onClick={onMenuOpen} className="w-9 h-9 flex items-center justify-center text-base-800" aria-label="Open profile">
         <HugeiconsIcon icon={Menu01Icon} size={22} color="currentColor" strokeWidth={1.5} />
       </button>
 
@@ -191,23 +190,11 @@ function TrendChart() {
 
 export function HomeScreen() {
   const navigate = useNavigate()
-  const [menuOpen, setMenuOpen] = useState(false)
   const [expanded, setExpanded] = useState(true)
 
   return (
     <>
-      {menuOpen && (
-        <div className="absolute inset-0 z-50 bg-black/40" onClick={() => setMenuOpen(false)}>
-          <div
-            className="absolute left-0 top-0 bottom-0 w-[280px] bg-base-000 shadow-elevation-3"
-            onClick={e => e.stopPropagation()}
-          >
-            <LeftMenu onClose={() => setMenuOpen(false)} onNavigate={navigate} />
-          </div>
-        </div>
-      )}
-
-      <TopBar onMenuOpen={() => setMenuOpen(true)} />
+      <TopBar onMenuOpen={() => navigate('/profile')} />
 
       {/* Page scroll area — uniform px-space-5 gutter, gap-space-7 (24px) between sections */}
       <div className="flex flex-col gap-space-7 px-space-5 pb-space-8">
@@ -218,7 +205,7 @@ export function HomeScreen() {
           variant="purple"
           title="Unlock More with Your Perks"
           subtitle="Explore exclusive benefits designed to support you."
-          action={<Button size="xs" variant="white">Explore</Button>}
+          action={<Button size="sm" variant="white">Explore</Button>}
         />
 
         {/* Points — full bleed of gutter */}
@@ -291,64 +278,10 @@ export function HomeScreen() {
           variant="darkSlate"
           title="Play and Enjoy Office Games!"
           subtitle="Boost your mood, connect with teammates and have fun!"
-          action={<Button size="xs" variant="white">Play Now</Button>}
+          action={<Button size="sm" variant="white">Play Now</Button>}
         />
       </div>
     </>
   )
 }
 
-// ── Left Menu ─────────────────────────────────────────────────────────────────
-
-function LeftMenu({ onClose, onNavigate }: { onClose: () => void; onNavigate: (path: string) => void }) {
-  const menuItems = [
-    { icon: '🏠', label: 'Home',        path: '/' },
-    { icon: '📋', label: 'Plans',       path: '/plans' },
-    { icon: '🏆', label: 'Leaderboard', path: '/leaderboard' },
-    { icon: '👥', label: 'Groups',      path: '/groups' },
-    { icon: '🎁', label: 'Perks Store', path: '/perks' },
-    { icon: '💰', label: 'Nominations', path: '/nominations' },
-    { icon: '📊', label: 'Reports',     path: '/reports' },
-    { icon: '⚙️', label: 'Settings',    path: '/settings' },
-  ]
-
-  return (
-    <div className="flex flex-col h-full">
-      <div className="flex items-center gap-space-4 px-space-6 pt-[56px] pb-space-6 border-b border-base-200">
-        <Avatar size={48} name="Jithu Varghese" />
-        <div className="flex-1 min-w-0">
-          <p className="text-label-lg font-semibold text-base-900 truncate">Jithu Varghese</p>
-          <p className="text-body-sm text-base-600 truncate">Product Designer · Design</p>
-        </div>
-        <button type="button" onClick={onClose} className="shrink-0 text-base-500 p-space-1">
-          <HugeiconsIcon icon={Cancel01Icon} size={20} color="currentColor" strokeWidth={1.5} />
-        </button>
-      </div>
-
-      <nav className="flex-1 overflow-y-auto py-space-3">
-        {menuItems.map(({ icon, label, path }) => (
-          <button
-            key={path}
-            type="button"
-            onClick={() => { onClose(); onNavigate(path) }}
-            className="flex items-center gap-space-4 w-full px-space-6 h-[52px] hover:bg-base-100 transition-colors text-left"
-          >
-            <span className="text-[18px] leading-none w-6 text-center">{icon}</span>
-            <span className="text-label-lg text-base-800 font-medium">{label}</span>
-          </button>
-        ))}
-      </nav>
-
-      <div className="px-space-6 py-space-6 border-t border-base-200">
-        <button
-          type="button"
-          onClick={() => onNavigate('/login')}
-          className="flex items-center gap-space-3 text-error-400"
-        >
-          <HugeiconsIcon icon={Logout01Icon} size={18} color="currentColor" strokeWidth={1.5} />
-          <span className="text-label-md font-medium">Sign Out</span>
-        </button>
-      </div>
-    </div>
-  )
-}

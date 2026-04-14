@@ -190,7 +190,7 @@ export const PromoCardPlayground: StoryObj<typeof PromoCard> = {
   name: '⚙️ PromoCard — Playground',
   render: (args) => (
     <div className="w-[343px]">
-      <PromoCard {...args} action={<Button size="xs" variant="white" onClick={fn()}>Explore</Button>} />
+      <PromoCard {...args} action={<Button size="sm" variant="white" onClick={fn()}>Explore</Button>} />
     </div>
   ),
   argTypes: {
@@ -228,7 +228,7 @@ export const PromoPurple: StoryObj = {
   name: 'PromoCard — Purple',
   render: () => (
     <div className="w-[343px]">
-      <PromoCard variant="purple" title="Unlock More with Your Perks" subtitle="Explore exclusive benefits designed to support you." action={<Button size="xs" variant="white" onClick={fn()}>Explore</Button>} />
+      <PromoCard variant="purple" title="Unlock More with Your Perks" subtitle="Explore exclusive benefits designed to support you." action={<Button size="sm" variant="white" onClick={fn()}>Explore</Button>} />
     </div>
   ),
 }
@@ -237,7 +237,7 @@ export const PromoDarkSlate: StoryObj = {
   name: 'PromoCard — Dark Slate',
   render: () => (
     <div className="w-[343px]">
-      <PromoCard variant="darkSlate" title="Play and Enjoy Office Games!" subtitle="Boost your mood, connect with teammates and have fun!" action={<Button size="xs" variant="white" onClick={fn()}>Play Now</Button>} />
+      <PromoCard variant="darkSlate" title="Play and Enjoy Office Games!" subtitle="Boost your mood, connect with teammates and have fun!" action={<Button size="sm" variant="white" onClick={fn()}>Play Now</Button>} />
     </div>
   ),
 }

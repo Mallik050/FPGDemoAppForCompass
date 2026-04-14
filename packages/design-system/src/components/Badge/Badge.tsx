@@ -66,34 +66,18 @@ export interface EventTagProps {
   className?: string
 }
 
-const eventTagConfig: Record<EventTagVariant, { label: string; emoji: string; classes: string }> = {
-  anniversary: {
-    label: 'Work Anniversary',
-    emoji: '🎉',
-    classes: 'bg-brand-purple text-base-000',
-  },
-  birthday: {
-    label: 'Birthday',
-    emoji: '🎂',
-    classes: 'bg-secondary-400 text-base-000',
-  },
-  newJoiner: {
-    label: 'New Joiner',
-    emoji: '👋',
-    classes: 'bg-success-400 text-base-000',
-  },
-  projectDone: {
-    label: 'Project Done',
-    emoji: '🏆',
-    classes: 'bg-primary-400 text-base-000',
-  },
+const eventTagConfig: Record<EventTagVariant, { label: string; emoji: string }> = {
+  anniversary: { label: 'Work Anniversary', emoji: '🎉' },
+  birthday:    { label: 'Birthday',         emoji: '🎂' },
+  newJoiner:   { label: 'New Joiner',       emoji: '👋' },
+  projectDone: { label: 'Project Done',     emoji: '🏆' },
 }
 
 export function EventTag({ variant, className = '' }: EventTagProps) {
-  const { label, emoji, classes } = eventTagConfig[variant]
+  const { label, emoji } = eventTagConfig[variant]
   return (
     <span
-      className={`inline-flex items-center gap-1 px-space-3 py-space-1 rounded-full text-label-sm font-medium ${classes} ${className}`}
+      className={`inline-flex items-center gap-1 px-space-3 py-space-1 rounded-full text-label-md font-medium bg-base-300 text-base-800 ${className}`}
     >
       <span>{emoji}</span>
       <span>{label}</span>
