@@ -1,0 +1,17 @@
+{
+  "name": "compass-ds-monorepo",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "storybook": "pnpm --filter @compass/design-system storybook",
+    "build-storybook": "pnpm --filter @compass/design-system build-storybook",
+    "compass": "pnpm --filter @compass/app dev",
+    "build": "pnpm -r build"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}

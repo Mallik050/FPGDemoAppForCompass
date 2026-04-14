@@ -1,0 +1,28 @@
+/* Import the shared design system tokens (includes @import "tailwindcss" + @theme) */
+@import "@compass/design-system/tokens.css";
+
+/* Tell Tailwind to scan design-system source for class names */
+@source "../../../packages/design-system/src/**/*.{ts,tsx}";
+
+/* Compass app — mobile shell */
+#root {
+  max-width: 360px;
+  min-height: 100svh;
+  margin: 0 auto;
+  background-color: #EFF2F5;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Global font — Inter for everything */
+body {
+  font-family: var(--font-sans);
+}
+
+/* Compass-specific token overrides */
+@theme {
+  --color-app-bg: #EFF2F5;
+  --color-nav-bg: #E6EEFF;
+  --color-nav-active: #035BFF;
+  --color-nav-inactive: #8A8FA0;
+}
