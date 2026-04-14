@@ -81,7 +81,7 @@ export const LeaderboardRowPlayground: StoryObj<typeof LeaderboardRow> = {
 export const LeaderboardRankColors: StoryObj = {
   name: 'LeaderboardRow — Rank colors',
   render: () => (
-    <div className="w-[343px] divide-y divide-base-200 rounded-md overflow-hidden border border-base-300">
+    <div className="w-[343px] rounded-md overflow-hidden border border-base-300">
       <LeaderboardRow rank={1} name="Ethana Smith"   department="Sales"              score={1200} />
       <LeaderboardRow rank={2} name="Ann Bergson"    department="Marketing"          score={890}  />
       <LeaderboardRow rank={3} name="Jocelyn Geidt"  department="Product Management" score={760}  />
@@ -165,7 +165,7 @@ export const CelebrationRowPlayground: StoryObj<typeof CelebrationRow> = {
 export const CelebrationRowList: StoryObj = {
   name: 'CelebrationRow — List',
   render: () => (
-    <div className="w-[343px] divide-y divide-base-200 rounded-md overflow-hidden border border-base-300">
+    <div className="w-[343px] rounded-md overflow-hidden border border-base-300">
       <CelebrationRow name="Joan Westenberg" eventLabel="🎉 5 Years Work Anniversary" onWish={fn()} />
       <CelebrationRow name="Sarah Johnson"   eventLabel="🎂 Birthday Today!"           onWish={fn()} />
       <CelebrationRow name="Marcus Chen"     eventLabel="👋 New Joiner — Welcome!"     onWish={fn()} />
@@ -229,7 +229,7 @@ export const FeedPostPlayground: StoryObj<typeof FeedPost> = {
 export const FeedPostList: StoryObj = {
   name: 'FeedPost — List',
   render: () => (
-    <div className="w-[343px] divide-y divide-base-200 rounded-md overflow-hidden border border-base-300">
+    <div className="w-[343px] rounded-md overflow-hidden border border-base-300">
       <FeedPost
         authorName="Mellane Joe"
         postedOn="posted on Xoxoday Townhall"
@@ -310,7 +310,7 @@ export const AllListItems: StoryObj = {
     <div className="flex flex-col gap-space-8 font-sans p-space-5 bg-base-100 min-h-screen">
       <section>
         <p className="text-label-sm text-base-500 uppercase tracking-wider mb-space-3">Leaderboard</p>
-        <div className="divide-y divide-base-200 rounded-md overflow-hidden border border-base-300 bg-base-000">
+        <div className="rounded-md overflow-hidden border border-base-300 bg-base-000">
           <LeaderboardRow rank={1} name="Ethana Smith"  department="Sales"     score={1200} />
           <LeaderboardRow rank={2} name="Ann Bergson"   department="Marketing" score={890}  />
           <LeaderboardRow rank={3} name="Jocelyn Geidt" department="Product"   score={760}  />
@@ -320,7 +320,7 @@ export const AllListItems: StoryObj = {
 
       <section>
         <p className="text-label-sm text-base-500 uppercase tracking-wider mb-space-3">Celebrations</p>
-        <div className="divide-y divide-base-200 rounded-md overflow-hidden border border-base-300 bg-base-000">
+        <div className="rounded-md overflow-hidden border border-base-300 bg-base-000">
           <CelebrationRow name="Joan Westenberg" eventLabel="🎉 5 Years Work Anniversary" onWish={fn()} />
           <CelebrationRow name="Sarah Johnson"   eventLabel="🎂 Birthday Today!"           onWish={fn()} />
         </div>
@@ -328,7 +328,7 @@ export const AllListItems: StoryObj = {
 
       <section>
         <p className="text-label-sm text-base-500 uppercase tracking-wider mb-space-3">Feed</p>
-        <div className="divide-y divide-base-200 rounded-md overflow-hidden border border-base-300 bg-base-000">
+        <div className="rounded-md overflow-hidden border border-base-300 bg-base-000">
           <FeedPost authorName="Mellane Joe" postedOn="posted on Townhall" body="Thank you for displaying the value of teamwork. Great #teamwork keeps us moving forward!" timestamp="2h ago" />
           <FeedPost authorName="Alex Rivera"  postedOn="posted on Product Team" body="Congrats to @Priya Patel for crushing the Q3 target 🎯" timestamp="5h ago" />
         </div>

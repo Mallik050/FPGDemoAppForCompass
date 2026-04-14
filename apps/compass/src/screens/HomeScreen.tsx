@@ -16,12 +16,6 @@ import {
   Notification01Icon,
   Dollar01Icon,
   Target01Icon,
-  ArrowRight01Icon,
-  ArrowDown01Icon,
-  MagicWand01Icon,
-  Idea01Icon,
-  HelpCircleIcon,
-  Logout01Icon,
 } from '@hugeicons/core-free-icons'
 
 // ── Top Bar ───────────────────────────────────────────────────────────────────
@@ -160,6 +154,161 @@ function EarningsSummary() {
   )
 }
 
+// ── Dashboard Widget (Plans donut + KPIs) ─────────────────────────────────────
+
+const PLAN_DATA = [
+  { count: 2, color: 'var(--color-primary-400)',   label: 'Active'    },
+  { count: 1, color: 'var(--color-secondary-500)', label: 'Completed' },
+  { count: 6, color: 'var(--color-success-400)',   label: 'Upcoming'  },
+]
+
+const KPI_DATA = [
+  { label: 'Earnings',            value: '305.14' },
+  { label: 'Monthly Target',      value: '3,500'  },
+  { label: 'Total Sales',         value: '4,238'  },
+  { label: '% Sales Achievement', value: '121'    },
+]
+
+// Donut geometry — 160×160 viewBox
+const CX = 80, CY = 80, OUTER_R = 72, INNER_R = 44
+
+function toRad(deg: number) { return (deg * Math.PI) / 180 }
+
+function slicePath(startDeg: number, endDeg: number) {
+  const x1 = CX + OUTER_R * Math.cos(toRad(startDeg))
+  const y1 = CY + OUTER_R * Math.sin(toRad(startDeg))
+  const x2 = CX + OUTER_R * Math.cos(toRad(endDeg))
+  const y2 = CY + OUTER_R * Math.sin(toRad(endDeg))
+  const x3 = CX + INNER_R * Math.cos(toRad(endDeg))
+  const y3 = CY + INNER_R * Math.sin(toRad(endDeg))
+  const x4 = CX + INNER_R * Math.cos(toRad(startDeg))
+  const y4 = CY + INNER_R * Math.sin(toRad(startDeg))
+  const large = endDeg - startDeg > 180 ? 1 : 0
+  return [
+    `M${x1},${y1}`,
+    `A${OUTER_R},${OUTER_R} 0 ${large} 1 ${x2},${y2}`,
+    `L${x3},${y3}`,
+    `A${INNER_R},${INNER_R} 0 ${large} 0 ${x4},${y4}`,
+    'Z',
+  ].join(' ')
+}
+
+function DashboardWidget() {
+  const [activeIdx, setActiveIdx] = useState<number | null>(null)
+
+  const total = PLAN_DATA.reduce((s, d) => s + d.count, 0)
+  let deg = -90
+  const slices = PLAN_DATA.map(d => {
+    const sweep = (d.count / total) * 360
+    const start = deg
+    const end = deg + sweep
+    const mid = deg + sweep / 2
+    const lr = 58
+    const lx = CX + lr * Math.cos(toRad(mid))
+    const ly = CY + lr * Math.sin(toRad(mid))
+    // direction vector for the pop-out offset
+    const ox = Math.cos(toRad(mid)) * 6
+    const oy = Math.sin(toRad(mid)) * 6
+    deg = end
+    return { ...d, path: slicePath(start, end), lx, ly, ox, oy }
+  })
+
+  const active = activeIdx !== null ? slices[activeIdx] : null
+
+  return (
+    <div className="flex flex-col gap-space-4 font-sans">
+      <h3 className="text-heading-h4 text-base-900">Your Dashboard</h3>
+
+      {/* ── Plans card — full-width, donut prominent ── */}
+      <div className="bg-base-000 rounded-lg px-space-5 pt-space-5 pb-space-4 shadow-elevation-1 flex flex-col items-center gap-space-4">
+        <span className="text-heading-h5 text-base-900 self-start">Plans</span>
+
+        {/* Donut — centered, interactive */}
+        <svg width="160" height="160" viewBox="0 0 160 160" style={{ cursor: 'pointer', overflow: 'visible' }}>
+          {slices.map((s, i) => {
+            const isActive = activeIdx === i
+            const isDimmed = activeIdx !== null && !isActive
+            return (
+              <g
+                key={i}
+                onClick={() => setActiveIdx(isActive ? null : i)}
+                style={{
+                  transform: isActive ? `translate(${s.ox}px, ${s.oy}px)` : 'translate(0,0)',
+                  transition: 'transform 0.2s ease, opacity 0.2s ease',
+                  opacity: isDimmed ? 0.4 : 1,
+                }}
+              >
+                <path d={s.path} fill={s.color} stroke="white" strokeWidth="2.5" />
+                <text
+                  x={s.lx} y={s.ly}
+                  textAnchor="middle" dominantBaseline="central"
+                  fill="white" fontSize="13" fontWeight="700"
+                  fontFamily="Inter, sans-serif"
+                  style={{ pointerEvents: 'none' }}
+                >
+                  {s.count}
+                </text>
+              </g>
+            )
+          })}
+          {/* Hole */}
+          <circle cx={CX} cy={CY} r={INNER_R} fill="white" style={{ pointerEvents: 'none' }} />
+          {/* Center label — shows active slice or totals */}
+          {active ? (
+            <>
+              <text x={CX} y={CY - 8} textAnchor="middle" fill={active.color} fontSize="22" fontWeight="700" fontFamily="Inter, sans-serif" style={{ pointerEvents: 'none' }}>{active.count}</text>
+              <text x={CX} y={CY + 13} textAnchor="middle" fill="var(--color-base-600)" fontSize="10" fontFamily="Inter, sans-serif" style={{ pointerEvents: 'none' }}>{active.label}</text>
+            </>
+          ) : (
+            <>
+              <text x={CX} y={CY - 8} textAnchor="middle" fill="var(--color-base-900)" fontSize="22" fontWeight="700" fontFamily="Inter, sans-serif" style={{ pointerEvents: 'none' }}>{total}</text>
+              <text x={CX} y={CY + 13} textAnchor="middle" fill="var(--color-base-600)" fontSize="10" fontFamily="Inter, sans-serif" style={{ pointerEvents: 'none' }}>Total Plans</text>
+            </>
+          )}
+        </svg>
+
+        {/* Legend — horizontal row, highlights active */}
+        <div className="flex items-center justify-center gap-space-5">
+          {slices.map((s, i) => {
+            const isActive = activeIdx === i
+            const isDimmed = activeIdx !== null && !isActive
+            return (
+              <button
+                key={s.label}
+                type="button"
+                onClick={() => setActiveIdx(isActive ? null : i)}
+                className="flex items-center gap-space-2 transition-opacity duration-200"
+                style={{ opacity: isDimmed ? 0.4 : 1 }}
+              >
+                <div className="w-2.5 h-2.5 rounded-xs shrink-0" style={{ background: s.color }} />
+                <span className={`text-body-sm transition-colors duration-200 ${isActive ? 'font-semibold' : 'text-base-700'}`} style={isActive ? { color: s.color } : {}}>{s.label}</span>
+                <span className="text-body-sm font-bold text-base-900">{s.count}</span>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* ── KPIs in Focus — 2×2 grid below ── */}
+      <div className="flex flex-col gap-space-2">
+        <span className="text-heading-h5 text-base-900">KPIs in Focus</span>
+        <div className="grid grid-cols-2 gap-space-3">
+          {KPI_DATA.map(k => (
+            <div key={k.label} className="bg-base-000 rounded-lg px-space-4 py-space-4 shadow-elevation-1 flex flex-col gap-space-1">
+              <span className="text-label-sm text-base-700 uppercase tracking-wide">
+                {k.label}
+              </span>
+              <span className="text-heading-h3 font-bold text-base-900">
+                {k.value}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // ── Trend Chart ───────────────────────────────────────────────────────────────
 
 function TrendChart() {
@@ -192,187 +341,22 @@ function TrendChart() {
   )
 }
 
-// ── Profile ring avatar (60px + arc + % badge) ───────────────────────────────
-
-function ProfileRingAvatar({ name, completion = 60 }: { name: string; completion?: number }) {
-  const size = 76, cx = 38, cy = 38, r = 34
-  const circ = 2 * Math.PI * r
-  const dash = (completion / 100) * circ
-  return (
-    <div className="relative shrink-0" style={{ width: 76, height: 76 }}>
-      <svg width={size} height={size} className="absolute inset-0" style={{ transform: 'rotate(-90deg)' }}>
-        <circle cx={cx} cy={cy} r={r} fill="none" stroke="#E7E5E4" strokeWidth={3} />
-        <circle cx={cx} cy={cy} r={r} fill="none" stroke="#0EB072" strokeWidth={3}
-          strokeDasharray={`${dash} ${circ - dash}`} strokeLinecap="round" />
-      </svg>
-      <div className="absolute inset-0 flex items-center justify-center">
-        <Avatar size={60} name={name} />
-      </div>
-      {/* % badge */}
-      <div className="absolute bottom-0 left-[10px] bg-base-000 border border-[#F5F5F4] h-5 px-space-2 rounded-full flex items-center justify-center">
-        <span className="text-[12px] font-medium text-base-800 leading-none">{completion}%</span>
-      </div>
-    </div>
-  )
-}
-
-// ── Menu row (h-32, label + optional chevron) ────────────────────────────────
-
-const MENU_ROWS = [
-  { label: 'Socials',         expandable: true },
-  { label: 'Recognitions',    expandable: true },
-  { label: 'Surveys',         expandable: true },
-  { label: 'Benefits',        expandable: true },
-  { label: 'Gift',            expandable: false },
-  { label: 'Reports & Admin', expandable: false },
-]
-
-const ACCOUNT_ROWS = ['Account Statement', 'Settings', 'Support']
-
-// ── Profile Bottom Sheet ──────────────────────────────────────────────────────
-
-function ProfileSheet({ onClose, onNavigate }: { onClose: () => void; onNavigate: (path: string) => void }) {
-  return (
-    <div
-      className="bg-[#F5F5F4] rounded-t-[16px] overflow-hidden"
-      style={{ maxHeight: '88vh', overflowY: 'auto' }}
-      onClick={e => e.stopPropagation()}
-    >
-      {/* Drag handle */}
-      <div className="flex justify-center pt-space-3 pb-[2px] sticky top-0 bg-[#F5F5F4]">
-        <div className="w-10 h-1 rounded-full bg-base-300" />
-      </div>
-
-      <div className="flex flex-col gap-[10px] px-space-5 pt-[10px] pb-space-8">
-
-        {/* ── Profile card ── */}
-        <button
-          type="button"
-          className="bg-base-000 rounded-[8px] p-space-5 flex items-center gap-space-4 w-full text-left hover:bg-base-100 transition-colors"
-        >
-          <ProfileRingAvatar name="Jithu Varghese" completion={60} />
-          <div className="flex-1 min-w-0">
-            <p className="text-[16px] font-bold text-base-900 leading-snug">Jithu Varghese</p>
-            <p className="text-[14px] text-base-700 mt-[2px]">jithu@greythr.com</p>
-            <div className="flex items-center gap-[6px] mt-[2px]">
-              <span className="text-[14px] text-base-700">Product Designer</span>
-              <span className="w-1 h-1 rounded-full bg-base-400 shrink-0" />
-              <span className="text-[14px] text-base-700">Design</span>
-            </div>
-          </div>
-          <HugeiconsIcon icon={ArrowRight01Icon} size={16} color="#A8A29E" strokeWidth={1.5} />
-        </button>
-
-        {/* ── Copilot card ── */}
-        <div className="bg-base-000 rounded-[8px] p-space-5 border border-[#F5F5F4] flex flex-col gap-[10px]">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-space-2">
-              <HugeiconsIcon icon={MagicWand01Icon} size={14} color="#8B5CF6" strokeWidth={1.5} />
-              <span className="text-[14px] font-semibold text-base-900">Copilot</span>
-            </div>
-            <HugeiconsIcon icon={ArrowRight01Icon} size={16} color="#A8A29E" strokeWidth={1.5} />
-          </div>
-          <p className="text-[12px] text-base-700 leading-[18px]">
-            Instant answers, ideas and solutions through natural AI conversation
-          </p>
-          <div className="flex gap-[10px] overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
-            {[
-              { icon: Idea01Icon, label: 'Tips to boost responses' },
-              { icon: HelpCircleIcon, label: 'My recognition history?' },
-              { icon: Idea01Icon, label: 'See past recognitions' },
-            ].map(({ icon, label }) => (
-              <button
-                key={label}
-                type="button"
-                className="flex items-center gap-[4px] px-[10px] py-[8px] bg-base-000 border border-base-300/60 rounded-[8px] text-[12px] text-base-900 whitespace-nowrap shrink-0 hover:bg-base-100 transition-colors"
-                style={{ letterSpacing: '0.15px' }}
-              >
-                <HugeiconsIcon icon={icon} size={14} color="currentColor" strokeWidth={1.5} />
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* ── Menu card ── */}
-        <div className="bg-base-000 rounded-[8px] px-space-5 py-[14px] flex flex-col gap-[12px]">
-          {MENU_ROWS.map(({ label, expandable }) => (
-            <button
-              key={label}
-              type="button"
-              className="flex items-center justify-between h-[32px] w-full hover:bg-base-100 transition-colors rounded-md px-space-1"
-            >
-              <span className="text-[14px] text-base-900">{label}</span>
-              {expandable && (
-                <HugeiconsIcon icon={ArrowDown01Icon} size={16} color="#A8A29E" strokeWidth={1.5} />
-              )}
-            </button>
-          ))}
-        </div>
-
-        {/* ── Account card ── */}
-        <div className="bg-base-000 rounded-[8px] px-space-5 py-[14px] border border-[#F5F5F4] flex flex-col gap-[12px]">
-          <button type="button" className="flex items-center justify-between h-[32px] w-full hover:bg-base-100 rounded-md px-space-1 transition-colors">
-            <span className="text-[14px] text-base-900">Order History</span>
-            <span className="bg-[#E0EDFE] text-[#1D4ED8] text-[12px] font-medium px-space-2 h-6 rounded-full flex items-center">
-              2 Orders
-            </span>
-          </button>
-          {ACCOUNT_ROWS.map(item => (
-            <button key={item} type="button" className="flex items-center h-[32px] w-full text-left hover:bg-base-100 rounded-md px-space-1 transition-colors">
-              <span className="text-[14px] text-base-900">{item}</span>
-            </button>
-          ))}
-        </div>
-
-        {/* ── Logout card ── */}
-        <div className="bg-base-000 rounded-[8px] p-space-5 border border-[#F5F5F4]">
-          <button
-            type="button"
-            onClick={() => { onClose(); onNavigate('/login') }}
-            className="flex items-center gap-space-4 w-full hover:opacity-80 transition-opacity"
-          >
-            <HugeiconsIcon icon={Logout01Icon} size={18} color="#F04438" strokeWidth={1.5} />
-            <span className="text-[14px] font-medium text-error-400">Logout</span>
-          </button>
-        </div>
-
-      </div>
-    </div>
-  )
-}
-
 // ── Main Screen ───────────────────────────────────────────────────────────────
 
 export function HomeScreen() {
   const navigate = useNavigate()
   const [expanded, setExpanded] = useState(true)
-  const [sheetOpen, setSheetOpen] = useState(false)
 
   return (
     <>
-      {sheetOpen && (
-        <div
-          className="absolute inset-0 z-50 flex flex-col justify-end bg-black/40"
-          onClick={() => setSheetOpen(false)}
-        >
-          <ProfileSheet onClose={() => setSheetOpen(false)} onNavigate={navigate} />
-        </div>
-      )}
-
-      <TopBar onMenuOpen={() => setSheetOpen(true)} />
+      <TopBar onMenuOpen={() => navigate('/profile')} />
 
       {/* Page scroll area — uniform px-space-5 gutter, gap-space-7 (24px) between sections */}
       <div className="flex flex-col gap-space-7 px-space-5 pb-space-8">
         <GreetingBanner />
 
-        {/* Promo */}
-        <PromoCard
-          variant="purple"
-          title="Unlock More with Your Perks"
-          subtitle="Explore exclusive benefits designed to support you."
-          action={<Button size="sm" variant="white">Explore</Button>}
-        />
+        {/* Dashboard */}
+        <DashboardWidget />
 
         {/* Points — full bleed of gutter */}
         <div className="-mx-space-5">
@@ -433,7 +417,7 @@ export function HomeScreen() {
         {/* Celebrations */}
         <section>
           <SectionHeader title="Celebrations" count={2} onSeeAll={() => {}} className="mb-space-4" />
-          <div className="bg-base-000 rounded-md overflow-hidden shadow-elevation-1 divide-y divide-base-200">
+          <div className="bg-base-000 rounded-md overflow-hidden shadow-elevation-1">
             <CelebrationRow name="Joan Westenberg" eventLabel="🎉 5 Years Work Anniversary" onWish={() => {}} />
             <CelebrationRow name="Sarah Johnson"   eventLabel="🎂 Birthday Today!" onWish={() => {}} />
           </div>

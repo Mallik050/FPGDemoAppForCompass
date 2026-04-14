@@ -3,104 +3,72 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import {
   ArrowLeft02Icon,
   ArrowRight01Icon,
+  ArrowDown01Icon,
   MagicWand01Icon,
-  UserMultipleIcon,
-  Award01Icon,
-  Task01Icon,
-  FavouriteIcon,
-  GiftIcon,
-  Analytics01Icon,
-  ShoppingBag01Icon,
-  Invoice01Icon,
-  Settings01Icon,
-  CustomerSupportIcon,
+  Idea01Icon,
+  HelpCircleIcon,
   Logout01Icon,
 } from '@hugeicons/core-free-icons'
 import { Avatar } from '@compass/design-system'
 
-// ── Avatar with profile completion ring ───────────────────────────────────────
+// ── Avatar with completion ring + % badge ─────────────────────────────────────
 
-function ProfileAvatar({ name, completion = 60 }: { name: string; completion?: number }) {
-  const size = 76
-  const cx = size / 2
-  const cy = size / 2
-  const r = 34
-  const circumference = 2 * Math.PI * r
-  const dash = (completion / 100) * circumference
-  const gap = circumference - dash
+function ProfileRingAvatar({ name, completion = 60 }: { name: string; completion?: number }) {
+  const size = 76, cx = 38, cy = 38, r = 34
+  const circ = 2 * Math.PI * r
+  const dash = (completion / 100) * circ
 
   return (
-    <div className="relative shrink-0" style={{ width: size, height: size, margin: '-2px' }}>
-      <svg
-        width={size}
-        height={size}
-        className="absolute inset-0"
-        style={{ transform: 'rotate(-90deg)' }}
-      >
+    <div className="relative shrink-0" style={{ width: 76, height: 76 }}>
+      <svg width={size} height={size} className="absolute inset-0" style={{ transform: 'rotate(-90deg)' }}>
         <circle cx={cx} cy={cy} r={r} fill="none" stroke="#E7E5E4" strokeWidth={3} />
-        <circle
-          cx={cx}
-          cy={cy}
-          r={r}
-          fill="none"
-          stroke="#035BFF"
-          strokeWidth={3}
-          strokeDasharray={`${dash} ${gap}`}
-          strokeLinecap="round"
-        />
+        <circle cx={cx} cy={cy} r={r} fill="none" stroke="#0EB072" strokeWidth={3}
+          strokeDasharray={`${dash} ${circ - dash}`} strokeLinecap="round" />
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">
         <Avatar size={60} name={name} />
+      </div>
+      <div className="absolute bottom-0 left-[10px] bg-base-000 border border-[#F5F5F4] h-5 px-space-2 rounded-full flex items-center justify-center">
+        <span className="text-[12px] font-medium text-base-800 leading-none">{completion}%</span>
       </div>
     </div>
   )
 }
 
-// ── Menu row ──────────────────────────────────────────────────────────────────
+// ── Data ──────────────────────────────────────────────────────────────────────
 
-interface RowProps {
-  icon: React.ReactNode
-  label: string
-  trailing?: React.ReactNode
-  onClick?: () => void
-}
+const MENU_ROWS = [
+  { label: 'Socials',         expandable: true },
+  { label: 'Recognitions',    expandable: true },
+  { label: 'Surveys',         expandable: true },
+  { label: 'Benefits',        expandable: true },
+  { label: 'Gift',            expandable: false },
+  { label: 'Reports & Admin', expandable: false },
+]
 
-function Row({ icon, label, trailing, onClick }: RowProps) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="flex items-center gap-space-4 w-full h-[52px] px-space-5 hover:bg-base-100 transition-colors text-left"
-    >
-      <span className="w-5 h-5 flex items-center justify-center shrink-0 text-base-700">
-        {icon}
-      </span>
-      <span className="flex-1 text-label-lg text-base-900">{label}</span>
-      <span className="shrink-0 text-base-500">
-        {trailing ?? (
-          <HugeiconsIcon icon={ArrowRight01Icon} size={16} color="currentColor" strokeWidth={1.5} />
-        )}
-      </span>
-    </button>
-  )
-}
+const ACCOUNT_ROWS = ['Account Statement', 'Settings', 'Support']
 
-// ── Main screen ───────────────────────────────────────────────────────────────
+const COPILOT_CHIPS = [
+  { icon: Idea01Icon,        label: 'Tips to boost responses' },
+  { icon: HelpCircleIcon,    label: 'My recognition history?' },
+  { icon: Idea01Icon,        label: 'See past recognitions' },
+]
+
+// ── Screen ────────────────────────────────────────────────────────────────────
 
 export function ProfileScreen() {
   const navigate = useNavigate()
 
   return (
     <div className="flex flex-col min-h-full" style={{ background: '#F5F5F4' }}>
+
       {/* Header */}
-      <div
-        className="flex items-center h-[56px] px-space-5 shrink-0"
-        style={{ background: '#EFF2F5' }}
-      >
+      <div className="flex items-center h-[56px] px-space-5 shrink-0" style={{ background: '#EFF2F5' }}>
         <button
           type="button"
           onClick={() => navigate(-1)}
           className="w-9 h-9 flex items-center justify-center text-base-800"
+          aria-label="Go back"
         >
           <HugeiconsIcon icon={ArrowLeft02Icon} size={22} color="currentColor" strokeWidth={1.5} />
         </button>
@@ -110,187 +78,93 @@ export function ProfileScreen() {
       <div className="flex flex-col gap-[10px] px-space-5 pt-[10px] pb-space-8">
 
         {/* ── Profile card ── */}
-        <div className="bg-base-000 rounded-md overflow-hidden">
-          <button
-            type="button"
-            className="flex items-center gap-space-4 w-full px-space-5 py-space-5 hover:bg-base-100 transition-colors"
-          >
-            <ProfileAvatar name="Jithu Varghese" completion={60} />
-            <div className="flex-1 min-w-0 text-left">
-              <p className="text-label-lg font-bold text-base-900 truncate">Jithu Varghese</p>
-              <p className="text-body-sm text-base-700 truncate">jithu@greythr.com</p>
-              <div className="flex items-center gap-space-2 mt-space-1">
-                <span className="text-body-sm text-base-600">Product Designer</span>
-                <span className="w-1 h-1 rounded-full bg-base-400 shrink-0" />
-                <span className="text-body-sm text-base-600 truncate">Design</span>
-              </div>
-              <p className="text-[10px] text-primary-400 font-medium mt-space-1">
-                60% profile complete
-              </p>
+        <button
+          type="button"
+          className="bg-base-000 rounded-[8px] p-space-5 flex items-center gap-space-4 w-full text-left hover:bg-base-100 transition-colors"
+        >
+          <ProfileRingAvatar name="Jithu Varghese" completion={60} />
+          <div className="flex-1 min-w-0">
+            <p className="text-[16px] font-bold text-base-900 leading-snug">Jithu Varghese</p>
+            <p className="text-[14px] text-base-700 mt-[2px]">jithu@greythr.com</p>
+            <div className="flex items-center gap-[6px] mt-[2px]">
+              <span className="text-[14px] text-base-700">Product Designer</span>
+              <span className="w-1 h-1 rounded-full bg-base-400 shrink-0" />
+              <span className="text-[14px] text-base-700">Design</span>
             </div>
-            <HugeiconsIcon icon={ArrowRight01Icon} size={18} color="#A8A29E" strokeWidth={1.5} />
-          </button>
-        </div>
+          </div>
+          <HugeiconsIcon icon={ArrowRight01Icon} size={16} color="#A8A29E" strokeWidth={1.5} />
+        </button>
 
         {/* ── Copilot card ── */}
-        <div className="bg-base-000 rounded-md px-space-5 py-space-5">
-          <div className="flex items-center justify-between mb-space-3">
-            <div className="flex items-center gap-space-3">
-              <span className="w-7 h-7 rounded-lg bg-[#EEF3FF] flex items-center justify-center text-primary-400 shrink-0">
-                <HugeiconsIcon
-                  icon={MagicWand01Icon}
-                  size={16}
-                  color="currentColor"
-                  strokeWidth={1.5}
-                />
-              </span>
-              <span className="text-label-lg font-semibold text-base-900">Copilot</span>
+        <div className="bg-base-000 rounded-[8px] p-space-5 border border-[#F5F5F4] flex flex-col gap-[10px]">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-space-2">
+              <HugeiconsIcon icon={MagicWand01Icon} size={14} color="#8B5CF6" strokeWidth={1.5} />
+              <span className="text-[14px] font-semibold text-base-900">Copilot</span>
             </div>
             <HugeiconsIcon icon={ArrowRight01Icon} size={16} color="#A8A29E" strokeWidth={1.5} />
           </div>
-          <p className="text-body-sm text-base-600 mb-space-4">
-            Your AI assistant for incentives, plans, and performance insights.
+          <p className="text-[12px] text-base-700 leading-[18px]">
+            Instant answers, ideas and solutions through natural AI conversation
           </p>
-          <div className="flex flex-wrap gap-space-2">
-            {['How am I performing?', 'Upcoming payouts', 'View my plan'].map((chip) => (
+          <div className="flex gap-[10px] overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
+            {COPILOT_CHIPS.map(({ icon, label }) => (
               <button
-                key={chip}
+                key={label}
                 type="button"
-                className="px-space-3 py-space-2 rounded-md border border-base-300/80 text-label-sm text-base-700 hover:bg-base-100 transition-colors"
+                className="flex items-center gap-[4px] px-[10px] py-[8px] bg-base-000 border border-base-300/60 rounded-[8px] text-[12px] text-base-900 whitespace-nowrap shrink-0 hover:bg-base-100 transition-colors"
+                style={{ letterSpacing: '0.15px' }}
               >
-                {chip}
+                <HugeiconsIcon icon={icon} size={14} color="currentColor" strokeWidth={1.5} />
+                {label}
               </button>
             ))}
           </div>
         </div>
 
         {/* ── Menu card ── */}
-        <div className="bg-base-000 rounded-md overflow-hidden divide-y divide-base-300/80">
-          <Row
-            icon={
-              <HugeiconsIcon
-                icon={UserMultipleIcon}
-                size={18}
-                color="currentColor"
-                strokeWidth={1.5}
-              />
-            }
-            label="Socials"
-          />
-          <Row
-            icon={
-              <HugeiconsIcon icon={Award01Icon} size={18} color="currentColor" strokeWidth={1.5} />
-            }
-            label="Recognitions"
-          />
-          <Row
-            icon={
-              <HugeiconsIcon icon={Task01Icon} size={18} color="currentColor" strokeWidth={1.5} />
-            }
-            label="Surveys"
-          />
-          <Row
-            icon={
-              <HugeiconsIcon
-                icon={FavouriteIcon}
-                size={18}
-                color="currentColor"
-                strokeWidth={1.5}
-              />
-            }
-            label="Benefits"
-          />
-          <Row
-            icon={
-              <HugeiconsIcon icon={GiftIcon} size={18} color="currentColor" strokeWidth={1.5} />
-            }
-            label="Gift"
-          />
-          <Row
-            icon={
-              <HugeiconsIcon
-                icon={Analytics01Icon}
-                size={18}
-                color="currentColor"
-                strokeWidth={1.5}
-              />
-            }
-            label="Reports & Admin"
-          />
+        <div className="bg-base-000 rounded-[8px] px-space-5 py-[14px] flex flex-col gap-[12px]">
+          {MENU_ROWS.map(({ label, expandable }) => (
+            <button
+              key={label}
+              type="button"
+              className="flex items-center justify-between h-[32px] w-full hover:bg-base-100 rounded-md px-space-1 transition-colors"
+            >
+              <span className="text-[14px] text-base-900">{label}</span>
+              {expandable && (
+                <HugeiconsIcon icon={ArrowDown01Icon} size={16} color="#A8A29E" strokeWidth={1.5} />
+              )}
+            </button>
+          ))}
         </div>
 
         {/* ── Account card ── */}
-        <div className="bg-base-000 rounded-md overflow-hidden divide-y divide-base-300/80">
-          <Row
-            icon={
-              <HugeiconsIcon
-                icon={ShoppingBag01Icon}
-                size={18}
-                color="currentColor"
-                strokeWidth={1.5}
-              />
-            }
-            label="Order History"
-            trailing={
-              <div className="flex items-center gap-space-2">
-                <span className="px-space-2 py-[2px] rounded-full bg-[#EEF3FF] text-primary-400 text-label-sm font-medium">
-                  2 Orders
-                </span>
-                <HugeiconsIcon
-                  icon={ArrowRight01Icon}
-                  size={16}
-                  color="#A8A29E"
-                  strokeWidth={1.5}
-                />
-              </div>
-            }
-          />
-          <Row
-            icon={
-              <HugeiconsIcon
-                icon={Invoice01Icon}
-                size={18}
-                color="currentColor"
-                strokeWidth={1.5}
-              />
-            }
-            label="Account Statement"
-          />
-          <Row
-            icon={
-              <HugeiconsIcon
-                icon={Settings01Icon}
-                size={18}
-                color="currentColor"
-                strokeWidth={1.5}
-              />
-            }
-            label="Settings"
-          />
-          <Row
-            icon={
-              <HugeiconsIcon
-                icon={CustomerSupportIcon}
-                size={18}
-                color="currentColor"
-                strokeWidth={1.5}
-              />
-            }
-            label="Support"
-          />
+        <div className="bg-base-000 rounded-[8px] px-space-5 py-[14px] border border-[#F5F5F4] flex flex-col gap-[12px]">
+          <button type="button" className="flex items-center justify-between h-[32px] w-full hover:bg-base-100 rounded-md px-space-1 transition-colors">
+            <span className="text-[14px] text-base-900">Order History</span>
+            <span className="bg-[#E0EDFE] text-[#1D4ED8] text-[12px] font-medium px-space-2 h-6 rounded-full flex items-center">
+              2 Orders
+            </span>
+          </button>
+          {ACCOUNT_ROWS.map(item => (
+            <button key={item} type="button" className="flex items-center h-[32px] w-full text-left hover:bg-base-100 rounded-md px-space-1 transition-colors">
+              <span className="text-[14px] text-base-900">{item}</span>
+            </button>
+          ))}
         </div>
 
         {/* ── Logout card ── */}
-        <div className="bg-base-000 rounded-md overflow-hidden">
+        <div className="bg-base-000 rounded-[8px] p-space-5 border border-[#F5F5F4]">
           <button
             type="button"
             onClick={() => navigate('/login')}
-            className="flex items-center gap-space-4 w-full h-[52px] px-space-5 hover:bg-base-100 transition-colors"
+            className="flex items-center gap-space-4 w-full hover:opacity-80 transition-opacity"
           >
             <HugeiconsIcon icon={Logout01Icon} size={18} color="#F04438" strokeWidth={1.5} />
-            <span className="text-label-lg text-error-400 font-medium">Logout</span>
+            <span className="text-[14px] font-medium text-error-400">Logout</span>
           </button>
         </div>
+
       </div>
     </div>
   )

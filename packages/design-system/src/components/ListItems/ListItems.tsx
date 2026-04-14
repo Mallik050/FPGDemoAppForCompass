@@ -40,7 +40,7 @@ export function LeaderboardRow({
 
   return (
     <div
-      className={`flex items-center gap-space-4 py-[10px] px-space-4 font-sans ${
+      className={`group relative flex items-center gap-space-4 py-[10px] px-space-4 font-sans ${
         isSelf ? 'bg-primary-000' : 'bg-base-000'
       } ${className}`}
     >
@@ -63,6 +63,8 @@ export function LeaderboardRow({
         <span className={`absolute inset-0 rounded-full ${cfg.glow} opacity-30`} />
         <span className={`relative text-[9px] font-semibold ${cfg.badge}`}>{cfg.text}</span>
       </div>
+
+      <div className="absolute bottom-0 left-[16px] right-[16px] h-px bg-base-200 group-last:hidden" />
     </div>
   )
 }
@@ -86,7 +88,7 @@ export function CelebrationRow({
   className = '',
 }: CelebrationRowProps) {
   return (
-    <div className={`flex items-center justify-between py-space-5 px-space-4 font-sans ${className}`}>
+    <div className={`group relative flex items-center justify-between py-space-5 px-space-4 font-sans ${className}`}>
       {/* Left */}
       <div className="flex items-center gap-space-3 flex-1 min-w-0">
         <Avatar size={40} name={name} src={avatarSrc} />
@@ -108,6 +110,8 @@ export function CelebrationRow({
           Wish 🎉
         </button>
       )}
+
+      <div className="absolute bottom-0 left-[16px] right-[16px] h-px bg-base-200 group-last:hidden" />
     </div>
   )
 }
@@ -133,7 +137,7 @@ export function FeedPost({
   className = '',
 }: FeedPostProps) {
   return (
-    <div className={`flex gap-space-3 px-space-4 py-space-5 bg-base-000 font-sans ${className}`}>
+    <div className={`group relative flex gap-space-3 px-space-4 py-space-5 bg-base-000 font-sans ${className}`}>
       {/* Avatar */}
       <Avatar size={40} name={authorName} src={avatarSrc} className="shrink-0" />
 
@@ -155,6 +159,8 @@ export function FeedPost({
           <span className="text-[11px] text-base-700">{timestamp}</span>
         )}
       </div>
+
+      <div className="absolute bottom-0 left-[16px] right-[16px] h-px bg-base-200 group-last:hidden" />
     </div>
   )
 }

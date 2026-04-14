@@ -152,7 +152,7 @@ export const NumberField: Story = {
     type: 'number',
     placeholder: '0',
     helperText: 'Enter total units sold this period',
-    trailingIcon: <span className="text-label-md text-base-500">units</span>,
+    trailingIcon: <span className="text-label-md text-base-700">units</span>,
   },
 }
 
@@ -266,7 +266,7 @@ export const WithHelperText: Story = {
     type: 'number',
     placeholder: '0',
     helperText: 'Enter your total sales volume for this period.',
-    trailingIcon: <span className="text-label-md text-base-500">units</span>,
+    trailingIcon: <span className="text-label-md text-base-700">units</span>,
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)

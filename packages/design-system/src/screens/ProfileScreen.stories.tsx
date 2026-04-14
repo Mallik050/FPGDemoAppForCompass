@@ -100,7 +100,7 @@ function Row({
     <button
       type="button"
       onClick={onClick}
-      className="flex items-center gap-space-4 w-full h-[52px] px-space-5 hover:bg-base-100 transition-colors text-left"
+      className="group relative flex items-center gap-space-4 w-full h-[52px] px-space-5 hover:bg-base-100 transition-colors text-left"
     >
       <span className="w-5 h-5 flex items-center justify-center shrink-0 text-base-700">
         {icon}
@@ -111,6 +111,7 @@ function Row({
           <HugeiconsIcon icon={ArrowRight01Icon} size={16} color="currentColor" strokeWidth={1.5} />
         )}
       </span>
+      <div className="absolute bottom-0 left-[16px] right-[16px] h-px bg-base-200 group-last:hidden" />
     </button>
   )
 }
@@ -176,9 +177,9 @@ function ProfileScreenView({
               <p className="text-label-lg font-bold text-base-900 truncate">{name}</p>
               <p className="text-body-sm text-base-700 truncate">{email}</p>
               <div className="flex items-center gap-space-2 mt-space-1">
-                <span className="text-body-sm text-base-600">{role}</span>
+                <span className="text-body-sm text-base-700">{role}</span>
                 <span className="w-1 h-1 rounded-full bg-base-400 shrink-0" />
-                <span className="text-body-sm text-base-600 truncate">{department}</span>
+                <span className="text-body-sm text-base-700 truncate">{department}</span>
               </div>
               <p className="text-[10px] text-primary-400 font-medium mt-space-1">
                 {profileCompletion}% profile complete
@@ -201,7 +202,7 @@ function ProfileScreenView({
               <HugeiconsIcon icon={ArrowRight01Icon} size={16} color="#A8A29E" strokeWidth={1.5} />
             </button>
           </div>
-          <p className="text-body-sm text-base-600 mb-space-4">
+          <p className="text-body-sm text-base-700 mb-space-4">
             Your AI assistant for incentives, plans, and performance insights.
           </p>
           <div className="flex flex-wrap gap-space-2">
@@ -217,18 +218,14 @@ function ProfileScreenView({
           </div>
         </div>
 
-        {/* Menu card */}
-        <div className="bg-base-000 rounded-md overflow-hidden divide-y divide-base-300/80">
+        {/* Menu + Account — single card */}
+        <div className="bg-base-000 rounded-md overflow-hidden overflow-hidden">
           <Row icon={<HugeiconsIcon icon={UserMultipleIcon} size={18} color="currentColor" strokeWidth={1.5} />} label="Socials" />
           <Row icon={<HugeiconsIcon icon={Award01Icon}       size={18} color="currentColor" strokeWidth={1.5} />} label="Recognitions" />
           <Row icon={<HugeiconsIcon icon={Task01Icon}        size={18} color="currentColor" strokeWidth={1.5} />} label="Surveys" />
           <Row icon={<HugeiconsIcon icon={FavouriteIcon}     size={18} color="currentColor" strokeWidth={1.5} />} label="Benefits" />
           <Row icon={<HugeiconsIcon icon={GiftIcon}          size={18} color="currentColor" strokeWidth={1.5} />} label="Gift" />
           <Row icon={<HugeiconsIcon icon={Analytics01Icon}   size={18} color="currentColor" strokeWidth={1.5} />} label="Reports & Admin" />
-        </div>
-
-        {/* Account card */}
-        <div className="bg-base-000 rounded-md overflow-hidden divide-y divide-base-300/80">
           <Row
             icon={<HugeiconsIcon icon={ShoppingBag01Icon} size={18} color="currentColor" strokeWidth={1.5} />}
             label="Order History"
@@ -342,7 +339,7 @@ export const ProfileCardSection: StoryObj = {
     layout: 'centered',
     docs: {
       description: {
-        story: 'Profile card with avatar completion ring (60%), name, email, role · department.',
+        story: 'Profile card with avatar completion ring. Drag the slider to preview different completion percentages — the arc updates live.',
       },
     },
   },
@@ -351,7 +348,7 @@ export const ProfileCardSection: StoryObj = {
     return (
       <div className="flex flex-col gap-space-4 w-[375px] font-sans" style={{ background: '#F5F5F4', padding: 16 }}>
         <div className="flex items-center justify-between">
-          <span className="text-label-md text-base-600">Profile completion: <strong>{completion}%</strong></span>
+          <span className="text-label-md text-base-700">Profile completion: <strong>{completion}%</strong></span>
           <input
             type="range" min={0} max={100} value={completion}
             onChange={e => setCompletion(Number(e.target.value))}
@@ -365,9 +362,9 @@ export const ProfileCardSection: StoryObj = {
               <p className="text-label-lg font-bold text-base-900">Jithu Varghese</p>
               <p className="text-body-sm text-base-700">jithu@greythr.com</p>
               <div className="flex items-center gap-space-2 mt-space-1">
-                <span className="text-body-sm text-base-600">Product Designer</span>
+                <span className="text-body-sm text-base-700">Product Designer</span>
                 <span className="w-1 h-1 rounded-full bg-base-400 shrink-0" />
-                <span className="text-body-sm text-base-600">Design</span>
+                <span className="text-body-sm text-base-700">Design</span>
               </div>
               <p className="text-[10px] text-primary-400 font-medium mt-space-1">{completion}% profile complete</p>
             </div>
@@ -376,13 +373,6 @@ export const ProfileCardSection: StoryObj = {
         </div>
       </div>
     )
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Drag the slider to preview different completion percentages. The blue arc updates live.',
-      },
-    },
   },
 }
 
@@ -408,7 +398,7 @@ export const CopilotCardSection: StoryObj = {
           </div>
           <HugeiconsIcon icon={ArrowRight01Icon} size={16} color="#A8A29E" strokeWidth={1.5} />
         </div>
-        <p className="text-body-sm text-base-600 mb-space-4">
+        <p className="text-body-sm text-base-700 mb-space-4">
           Your AI assistant for incentives, plans, and performance insights.
         </p>
         <div className="flex flex-wrap gap-space-2">
@@ -433,23 +423,19 @@ export const MenuSection: StoryObj = {
     layout: 'centered',
     docs: {
       description: {
-        story: 'Menu card (6 items) and Account card (4 items) with the Order History badge.',
+        story: 'All 10 items — Socials, Recognitions, Surveys, Benefits, Gift, Reports & Admin, Order History, Account Statement, Settings, Support — in a single card divided by hairlines.',
       },
     },
   },
   render: () => (
-    <div className="flex flex-col gap-[10px] w-[375px] font-sans" style={{ background: '#F5F5F4', padding: 16 }}>
-      {/* Menu */}
-      <div className="bg-base-000 rounded-md overflow-hidden divide-y divide-base-300/80">
+    <div className="w-[375px] font-sans" style={{ background: '#F5F5F4', padding: 16 }}>
+      <div className="bg-base-000 rounded-md overflow-hidden overflow-hidden">
         <Row icon={<HugeiconsIcon icon={UserMultipleIcon} size={18} color="currentColor" strokeWidth={1.5} />} label="Socials" />
         <Row icon={<HugeiconsIcon icon={Award01Icon}       size={18} color="currentColor" strokeWidth={1.5} />} label="Recognitions" />
         <Row icon={<HugeiconsIcon icon={Task01Icon}        size={18} color="currentColor" strokeWidth={1.5} />} label="Surveys" />
         <Row icon={<HugeiconsIcon icon={FavouriteIcon}     size={18} color="currentColor" strokeWidth={1.5} />} label="Benefits" />
         <Row icon={<HugeiconsIcon icon={GiftIcon}          size={18} color="currentColor" strokeWidth={1.5} />} label="Gift" />
         <Row icon={<HugeiconsIcon icon={Analytics01Icon}   size={18} color="currentColor" strokeWidth={1.5} />} label="Reports & Admin" />
-      </div>
-      {/* Account */}
-      <div className="bg-base-000 rounded-md overflow-hidden divide-y divide-base-300/80">
         <Row
           icon={<HugeiconsIcon icon={ShoppingBag01Icon} size={18} color="currentColor" strokeWidth={1.5} />}
           label="Order History"

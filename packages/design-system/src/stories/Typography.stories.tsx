@@ -84,7 +84,7 @@ function TypographyScale() {
               {group.styles.map((s) => (
                 <div key={s.className} className="flex items-baseline gap-space-7">
                   <div className="w-48 shrink-0">
-                    <p className="text-body-sm text-base-600 font-medium">{s.label}</p>
+                    <p className="text-body-sm text-base-700 font-medium">{s.label}</p>
                     <p className="text-caption text-base-400 font-mono mt-1">{s.spec}</p>
                     <p className="text-caption text-base-400 mt-1">{s.usage}</p>
                   </div>

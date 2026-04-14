@@ -145,7 +145,7 @@ export function MenuRow({ icon, label, trailing, onClick, className = '' }: Menu
     <button
       type="button"
       onClick={onClick}
-      className={`flex items-center justify-between w-full h-[52px] px-space-5 bg-base-000 hover:bg-base-100 transition-colors font-sans ${className}`}
+      className={`group relative flex items-center justify-between w-full h-[52px] px-space-5 bg-base-000 hover:bg-base-100 transition-colors font-sans ${className}`}
     >
       <div className="flex items-center gap-space-4">
         {icon && (
@@ -158,6 +158,7 @@ export function MenuRow({ icon, label, trailing, onClick, className = '' }: Menu
       <span className="text-base-700">
         {trailing ?? <HugeiconsIcon icon={ArrowRight01Icon} size={16} color="currentColor" strokeWidth={1.5} />}
       </span>
+      <div className="absolute bottom-0 left-[16px] right-[16px] h-px bg-base-200 group-last:hidden" />
     </button>
   )
 }

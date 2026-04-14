@@ -52,7 +52,7 @@ function SpacingScale() {
           {spacingScale.map((s) => (
             <div key={s.token} className="flex items-center gap-space-5">
               <div className="w-20 shrink-0">
-                <p className="text-label-md text-base-900 font-mono">{s.token}</p>
+                <p className="text-label-md text-base-700 font-mono">{s.token}</p>
                 <p className="text-caption text-base-500">{s.value}</p>
               </div>
               <div className="flex items-center gap-space-3 flex-1">

@@ -18,7 +18,7 @@ function AppLayout({ screen }: { screen: React.ReactNode }) {
   )
 }
 
-// Auth screens — no nav, no status bar in shell (they handle their own layout)
+// Auth screens — no nav, no status bar in shell
 function AuthLayout({ screen }: { screen: React.ReactNode }) {
   return (
     <AppShell showNav={false} showStatusBar={false}>
@@ -27,7 +27,7 @@ function AuthLayout({ screen }: { screen: React.ReactNode }) {
   )
 }
 
-// Screens with status bar but no bottom nav (e.g. profile, settings)
+// Full-page subscreen — status bar, no bottom nav
 function SubpageLayout({ screen }: { screen: React.ReactNode }) {
   return (
     <AppShell showNav={false} showStatusBar>

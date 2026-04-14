@@ -134,7 +134,7 @@ export function LeaderboardScreen() {
       </div>
 
       {/* List */}
-      <div className="mx-space-5 bg-base-000 rounded-md overflow-hidden shadow-elevation-1 divide-y divide-base-200">
+      <div className="mx-space-5 bg-base-000 rounded-md overflow-hidden shadow-elevation-1">
         {entries.map(e => (
           <LeaderboardRow
             key={e.rank}

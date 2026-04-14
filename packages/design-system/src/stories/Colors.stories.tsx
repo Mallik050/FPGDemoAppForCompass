@@ -85,7 +85,7 @@ function Swatch({ token, hex, label }: { token: string; hex: string; label: stri
         style={{ backgroundColor: hex }}
       />
       <div>
-        <p className="text-body-sm font-semibold text-base-900">{label}</p>
+        <p className="text-body-sm font-semibold text-base-700">{label}</p>
         <p className="text-caption text-base-500">{hex}</p>
         <p className="text-caption text-base-400 font-mono">{token}</p>
       </div>

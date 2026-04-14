@@ -345,7 +345,7 @@ export function LeaderboardWinnersCard({
               <span className="tabular-nums">{w.points.toLocaleString()} pts</span>
             </span>
           </div>
-          {i < winners.length - 1 && <div className="h-px bg-[#EFF1F5]" />}
+          {i < winners.length - 1 && <div className="h-px bg-[#EFF1F5] mx-[16px]" />}
         </div>
       ))}
     </div>

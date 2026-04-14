@@ -59,7 +59,7 @@ function ElevationShowcase() {
               <span className="text-heading-h3 text-base-500">{e.label}</span>
             </div>
             <div className="text-center max-w-40">
-              <p className="text-label-md text-base-900 font-mono">{e.token}</p>
+              <p className="text-label-md text-base-700 font-mono">{e.token}</p>
               <p className="text-caption text-base-500 mt-1">{e.usage}</p>
               <p className="text-caption text-base-400 font-mono mt-1 break-words">{e.value}</p>
             </div>

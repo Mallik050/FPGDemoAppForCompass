@@ -52,3 +52,6 @@ export type {
   FeedPostProps,
   SurveyCardProps,
 } from './components/ListItems/ListItems'
+
+export { OtpInput } from './components/OtpInput/OtpInput'
+export type { OtpInputProps, OtpStatus } from './components/OtpInput/OtpInput'

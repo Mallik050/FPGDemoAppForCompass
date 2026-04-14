@@ -197,7 +197,7 @@ export const MenuRowPlayground: StoryObj<typeof MenuRow> = {
 export const MenuRowList: StoryObj = {
   name: 'MenuRow — Menu list',
   render: () => (
-    <div className="w-[375px] divide-y divide-base-200 border border-base-300 rounded-md overflow-hidden">
+    <div className="w-[375px] border border-base-300 rounded-md overflow-hidden">
       <MenuRow label="People directory"  icon={<HugeiconsIcon icon={UserGroup02Icon} size={18} color="#292524" strokeWidth={1.5} />} onClick={fn()} />
       <MenuRow label="Commission Plans"  icon={<HugeiconsIcon icon={BarChartIcon}    size={18} color="#292524" strokeWidth={1.5} />} onClick={fn()} />
       <MenuRow label="Leaderboard"       icon={<HugeiconsIcon icon={RankingIcon}     size={18} color="#292524" strokeWidth={1.5} />} onClick={fn()} />
