@@ -5,35 +5,25 @@ import { LoginPasswordScreen } from './screens/LoginPasswordScreen'
 import { OTPScreen } from './screens/OTPScreen'
 import { HomeScreen } from './screens/HomeScreen'
 import { LeaderboardScreen } from './screens/LeaderboardScreen'
+import { LeaderboardDetailScreen } from './screens/LeaderboardDetailScreen'
 import { PlansScreen } from './screens/PlansScreen'
+import { PlanDetailScreen } from './screens/PlanDetailScreen'
 import { GroupsScreen } from './screens/GroupsScreen'
 import { ProfileScreen } from './screens/ProfileScreen'
+import { TeamPerformanceScreen } from './screens/TeamPerformanceScreen'
+import { NotificationsScreen } from './screens/NotificationsScreen'
+import { EscalationsScreen } from './screens/EscalationsScreen'
 
-// Screens that show the bottom nav
 function AppLayout({ screen }: { screen: React.ReactNode }) {
-  return (
-    <AppShell showNav showStatusBar>
-      {screen}
-    </AppShell>
-  )
+  return <AppShell showNav showStatusBar>{screen}</AppShell>
 }
 
-// Auth screens — no nav, no status bar in shell
 function AuthLayout({ screen }: { screen: React.ReactNode }) {
-  return (
-    <AppShell showNav={false} showStatusBar={false}>
-      {screen}
-    </AppShell>
-  )
+  return <AppShell showNav={false} showStatusBar={false}>{screen}</AppShell>
 }
 
-// Full-page subscreen — status bar, no bottom nav
 function SubpageLayout({ screen }: { screen: React.ReactNode }) {
-  return (
-    <AppShell showNav={false} showStatusBar>
-      {screen}
-    </AppShell>
-  )
+  return <AppShell showNav={false} showStatusBar>{screen}</AppShell>
 }
 
 export default function App() {
@@ -45,14 +35,20 @@ export default function App() {
         <Route path="/login/password" element={<AuthLayout screen={<LoginPasswordScreen />} />} />
         <Route path="/login/otp"      element={<AuthLayout screen={<OTPScreen />} />} />
 
-        {/* App */}
+        {/* App — with bottom nav */}
         <Route path="/"            element={<AppLayout screen={<HomeScreen />} />} />
         <Route path="/plans"       element={<AppLayout screen={<PlansScreen />} />} />
         <Route path="/leaderboard" element={<AppLayout screen={<LeaderboardScreen />} />} />
         <Route path="/groups"      element={<AppLayout screen={<GroupsScreen />} />} />
-        <Route path="/profile"     element={<SubpageLayout screen={<ProfileScreen />} />} />
 
-        {/* Fallback */}
+        {/* Subpages — no bottom nav */}
+        <Route path="/profile"                             element={<SubpageLayout screen={<ProfileScreen />} />} />
+        <Route path="/team-performance"                    element={<SubpageLayout screen={<TeamPerformanceScreen />} />} />
+        <Route path="/plans/:planId"                       element={<SubpageLayout screen={<PlanDetailScreen />} />} />
+        <Route path="/leaderboard/:incentiveId/:boardId"   element={<SubpageLayout screen={<LeaderboardDetailScreen />} />} />
+        <Route path="/notifications"                       element={<SubpageLayout screen={<NotificationsScreen />} />} />
+        <Route path="/escalations"                         element={<SubpageLayout screen={<EscalationsScreen />} />} />
+
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

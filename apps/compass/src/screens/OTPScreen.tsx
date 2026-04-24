@@ -40,10 +40,10 @@ export function OTPScreen() {
       <div className="flex flex-col items-center mb-[48px]">
         <div className="w-[80px] h-[80px] rounded-full bg-[#EEF3FF] flex items-center justify-center mb-space-5">
           <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-            <rect x="8" y="6" width="24" height="28" rx="4" stroke="#035BFF" strokeWidth="2" fill="none" />
-            <rect x="14" y="2" width="12" height="6" rx="3" fill="#035BFF" opacity="0.3" />
-            <circle cx="20" cy="22" r="4" stroke="#035BFF" strokeWidth="2" fill="none" />
-            <path d="M20 26v3" stroke="#035BFF" strokeWidth="2" strokeLinecap="round" />
+            <rect x="8" y="6" width="24" height="28" rx="4" stroke="#004181" strokeWidth="2" fill="none" />
+            <rect x="14" y="2" width="12" height="6" rx="3" fill="#004181" opacity="0.3" />
+            <circle cx="20" cy="22" r="4" stroke="#004181" strokeWidth="2" fill="none" />
+            <path d="M20 26v3" stroke="#004181" strokeWidth="2" strokeLinecap="round" />
           </svg>
         </div>
         <h2 className="text-heading-h3 text-base-900 text-center mb-space-1">Verify your identity</h2>
@@ -68,8 +68,8 @@ export function OTPScreen() {
               onChange={e => handleChange(i, e.target.value)}
               onKeyDown={e => handleKeyDown(i, e)}
               className={`w-[44px] h-[52px] text-center text-heading-h3 font-bold rounded-md border-2 outline-none transition-colors
-                ${digit ? 'border-[#035BFF] bg-[#EEF3FF] text-[#035BFF]' : 'border-base-300 bg-base-100 text-base-900'}
-                focus:border-[#035BFF]`}
+                ${digit ? 'border-[#004181] bg-[#EEF3FF] text-[#004181]' : 'border-base-300 bg-base-100 text-base-900'}
+                focus:border-[#004181]`}
             />
           ))}
         </div>
@@ -81,7 +81,7 @@ export function OTPScreen() {
         <div className="mt-space-5 text-center">
           <p className="text-body-sm text-base-600">
             Didn't receive it?{' '}
-            <button type="button" className="text-[#035BFF] font-medium hover:underline">
+            <button type="button" className="text-[#004181] font-medium hover:underline">
               Resend OTP
             </button>
           </p>

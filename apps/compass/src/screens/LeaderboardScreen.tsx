@@ -1,151 +1,140 @@
 import { useState } from 'react'
-import { LeaderboardRow, Avatar } from '@compass/design-system'
+import { useNavigate } from 'react-router-dom'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { FilterHorizontalIcon, ArrowLeft02Icon, ArrowRight02Icon } from '@hugeicons/core-free-icons'
+import { ArrowDown01Icon, Award01Icon } from '@hugeicons/core-free-icons'
 
-const ALL_ENTRIES = [
-  { rank: 1,  name: 'Ethana Smith',    department: 'Sales',              score: 1200 },
-  { rank: 2,  name: 'Ann Bergson',     department: 'Marketing',          score: 890  },
-  { rank: 3,  name: 'Jocelyn Geidt',   department: 'Product Management', score: 760  },
-  { rank: 4,  name: 'Marcus Chen',     department: 'Engineering',        score: 710  },
-  { rank: 5,  name: 'Priya Patel',     department: 'Design',             score: 680, isSelf: true },
-  { rank: 6,  name: 'Rohan Mehta',     department: 'Sales',              score: 650  },
-  { rank: 7,  name: 'Divya Sharma',    department: 'Operations',         score: 620  },
-  { rank: 8,  name: 'Arun Kumar',      department: 'Engineering',        score: 590  },
-  { rank: 9,  name: 'Sneha Iyer',      department: 'Finance',            score: 570  },
-  { rank: 10, name: 'Vikram Nair',     department: 'Sales',              score: 540  },
+const PRIMARY = '#004181'
+
+const LEADERBOARDS = [
+  {
+    id: 'store-gp',
+    incentive: 'Incentive - Store GP with HSE',
+    boards: [
+      { id: 'pool-amount',       name: 'Pool Amount Leader',            rank: 1, poolAmount: 1200 },
+      { id: 'pool-amount-store', name: 'Pool Amount Leader | Store Wise', rank: 1, poolAmount: 1200 },
+    ],
+  },
+  {
+    id: 'sales-nps',
+    incentive: 'Incentive - Sales|NPS|COL Q1 26',
+    boards: [
+      { id: 'sales-leader',  name: 'Sales Leader',     rank: 2, poolAmount: 700 },
+      { id: 'nps-champion',  name: 'NPS Champion',     rank: 1, poolAmount: 900 },
+    ],
+  },
 ]
 
-const FILTER_PILLS = ['All', 'Sales', 'Marketing', 'Engineering', 'Design']
-
-function TopPodium() {
-  const [first, second, third] = ALL_ENTRIES
-  return (
-    <div className="flex items-end justify-center gap-space-5 px-space-6 pt-space-8 pb-space-6">
-      {/* 2nd */}
-      <div className="flex flex-col items-center gap-space-2">
-        <div className="relative">
-          <Avatar size={48} name={second.name} />
-          <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#6B7280] border-2 border-white flex items-center justify-center text-[9px] font-bold text-white">2</span>
-        </div>
-        <span className="text-[11px] font-semibold text-base-800 text-center max-w-[64px] leading-tight mt-space-1">{second.name.split(' ')[0]}</span>
-        <span className="text-[10px] text-base-500 tabular-nums">{second.score.toLocaleString()}</span>
-        <div className="w-[76px] h-[56px] rounded-t-md bg-[#E5E7EB] flex items-end justify-center pb-2">
-          <span className="text-heading-h4 font-bold text-[#6B7280]">2</span>
-        </div>
-      </div>
-
-      {/* 1st */}
-      <div className="flex flex-col items-center gap-space-2">
-        <div className="relative">
-          <Avatar size={60} name={first.name} />
-          <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#FFB200] border-2 border-white flex items-center justify-center text-[10px] font-bold text-white">1</span>
-        </div>
-        <span className="text-[12px] font-bold text-base-900 text-center max-w-[76px] leading-tight mt-space-1">{first.name.split(' ')[0]}</span>
-        <span className="text-[10px] text-base-500 tabular-nums">{first.score.toLocaleString()}</span>
-        <div className="w-[76px] h-[84px] rounded-t-md bg-[#035BFF] flex items-end justify-center pb-2">
-          <span className="text-heading-h4 font-bold text-white">1</span>
-        </div>
-      </div>
-
-      {/* 3rd */}
-      <div className="flex flex-col items-center gap-space-2">
-        <div className="relative">
-          <Avatar size={48} name={third.name} />
-          <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#C87B3E] border-2 border-white flex items-center justify-center text-[9px] font-bold text-white">3</span>
-        </div>
-        <span className="text-[11px] font-semibold text-base-800 text-center max-w-[64px] leading-tight mt-space-1">{third.name.split(' ')[0]}</span>
-        <span className="text-[10px] text-base-500 tabular-nums">{third.score.toLocaleString()}</span>
-        <div className="w-[76px] h-[44px] rounded-t-md bg-[#C87B3E]/40 flex items-end justify-center pb-2">
-          <span className="text-heading-h4 font-bold text-[#C87B3E]">3</span>
-        </div>
-      </div>
-    </div>
-  )
-}
+type Tab = 'active' | 'history'
 
 export function LeaderboardScreen() {
-  const [tab, setTab] = useState<'current' | 'history'>('current')
-  const [filter, setFilter] = useState('All')
-
-  const entries = filter === 'All'
-    ? ALL_ENTRIES
-    : ALL_ENTRIES.filter(e => e.department === filter)
+  const navigate = useNavigate()
+  const [tab, setTab] = useState<Tab>('active')
+  const [expandedIncentive, setExpandedIncentive] = useState<string | null>('store-gp')
 
   return (
-    <div className="flex flex-col gap-space-5 pb-space-8">
-      {/* Top Bar */}
-      <div className="flex items-center justify-between px-space-5 h-[56px]" style={{ background: '#EFF2F5' }}>
-        <h1 className="text-heading-h3 text-base-900 font-bold">Leaderboard</h1>
-        <button type="button" className="w-8 h-8 rounded-full bg-base-000 flex items-center justify-center shadow-elevation-1 text-base-800">
-          <HugeiconsIcon icon={FilterHorizontalIcon} size={16} color="currentColor" strokeWidth={1.5} />
-        </button>
+    <div className="flex flex-col h-full bg-[#EFF2F5]">
+      {/* Header */}
+      <div className="flex items-center px-space-5 h-[56px] shrink-0 bg-base-000 border-b border-base-300">
+        <span className="text-[18px] font-bold text-base-900">Leaderboard</span>
       </div>
 
-      {/* Tabs */}
-      <div className="flex px-space-5 gap-space-3">
-        {(['current', 'history'] as const).map(t => (
+      {/* Tabs — underline style */}
+      <div className="flex bg-base-000 border-b border-base-300 shrink-0">
+        {(['active', 'history'] as Tab[]).map(t => (
           <button
             key={t}
             type="button"
             onClick={() => setTab(t)}
-            className={`flex-1 h-10 rounded-full text-label-md font-semibold transition-colors
-              ${tab === t ? 'bg-[#035BFF] text-white' : 'bg-base-200 text-base-600'}`}
+            className="flex-1 py-space-3 text-[12px] font-bold uppercase tracking-wide relative transition-colors"
+            style={{ color: tab === t ? PRIMARY : '#8A8FA0' }}
           >
-            {t === 'current' ? 'Current Month' : 'History'}
+            {t}
+            {tab === t && (
+              <div
+                className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full"
+                style={{ backgroundColor: PRIMARY }}
+              />
+            )}
           </button>
         ))}
       </div>
 
-      {/* Period label */}
-      <div className="flex items-center justify-between px-space-5">
-        <span className="text-body-sm text-base-600">April 2025</span>
+      {/* Leaderboard list */}
+      <div className="flex-1 overflow-y-auto px-space-5 py-space-4 flex flex-col gap-space-4 pb-space-8">
         {tab === 'history' && (
-          <div className="flex items-center gap-space-3">
-            <button type="button" className="text-[#035BFF]">
-              <HugeiconsIcon icon={ArrowLeft02Icon} size={14} color="currentColor" strokeWidth={1.5} />
-            </button>
-            <span className="text-body-sm font-medium text-base-900">March 2025</span>
-            <button type="button" className="text-[#035BFF]">
-              <HugeiconsIcon icon={ArrowRight02Icon} size={14} color="currentColor" strokeWidth={1.5} />
-            </button>
+          <div className="flex flex-col items-center py-[60px] text-center">
+            <span className="text-[48px] mb-space-4">🏆</span>
+            <p className="text-label-lg font-semibold text-base-900">No history yet</p>
+            <p className="text-body-sm text-base-600 mt-space-2 max-w-[200px]">Past leaderboard results will appear here.</p>
           </div>
         )}
-      </div>
+        {tab === 'active' && LEADERBOARDS.map(group => (
+          <div key={group.id} className="bg-base-000 rounded-md shadow-elevation-1 overflow-hidden">
+            {/* Incentive header row */}
+            <button
+              type="button"
+              onClick={() =>
+                setExpandedIncentive(expandedIncentive === group.id ? null : group.id)
+              }
+              className="flex items-center justify-between w-full px-space-5 py-space-4 border-b border-base-200"
+            >
+              <div className="flex items-center gap-space-3">
+                <HugeiconsIcon icon={Award01Icon} size={18} color={PRIMARY} strokeWidth={1.5} />
+                <span className="text-[13px] font-semibold text-left" style={{ color: PRIMARY }}>
+                  {group.incentive}
+                </span>
+              </div>
+              <HugeiconsIcon
+                icon={ArrowDown01Icon}
+                size={16}
+                color={PRIMARY}
+                strokeWidth={1.5}
+                style={{ transform: expandedIncentive === group.id ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}
+              />
+            </button>
 
-      {/* Podium */}
-      <div className="mx-space-5 bg-base-000 rounded-md overflow-hidden shadow-elevation-1">
-        <TopPodium />
-      </div>
+            {/* Board cards */}
+            {expandedIncentive === group.id && (
+              <div className="flex flex-col gap-space-3 p-space-4">
+                {group.boards.map(board => (
+                  <button
+                    key={board.id}
+                    type="button"
+                    onClick={() => navigate(`/leaderboard/${group.id}/${board.id}`)}
+                    className="bg-base-000 border border-base-200 rounded-md p-space-4 text-left shadow-elevation-1 hover:shadow-elevation-2 transition-shadow"
+                  >
+                    {/* Rank pill */}
+                    <div
+                      className="inline-flex items-center gap-space-1 px-space-3 py-space-1 rounded-full mb-space-2"
+                      style={{ backgroundColor: '#EEF5FF' }}
+                    >
+                      <HugeiconsIcon icon={Award01Icon} size={12} color={PRIMARY} strokeWidth={1.5} />
+                      <span className="text-[11px] font-semibold" style={{ color: PRIMARY }}>
+                        Rank: {board.rank}
+                      </span>
+                    </div>
 
-      {/* Filter pills */}
-      <div className="flex gap-space-2 px-space-5 overflow-x-auto no-scrollbar">
-        {FILTER_PILLS.map(f => (
-          <button
-            key={f}
-            type="button"
-            onClick={() => setFilter(f)}
-            className={`shrink-0 px-space-4 h-9 rounded-full text-label-md font-medium transition-colors
-              ${filter === f ? 'bg-[#035BFF] text-white' : 'bg-base-200 text-base-600'}`}
-          >
-            {f}
-          </button>
-        ))}
-      </div>
+                    {/* Board name */}
+                    <p className="text-[14px] font-semibold mb-space-3" style={{ color: PRIMARY }}>
+                      {board.name}
+                    </p>
 
-      {/* List */}
-      <div className="mx-space-5 bg-base-000 rounded-md overflow-hidden shadow-elevation-1">
-        {entries.map(e => (
-          <LeaderboardRow
-            key={e.rank}
-            rank={e.rank}
-            name={e.name}
-            department={e.department}
-            score={e.score}
-            isSelf={'isSelf' in e && e.isSelf}
-          />
+                    {/* Podium icon + pool amount */}
+                    <div className="flex items-center gap-space-3">
+                      <span className="text-[32px]">🥇</span>
+                      <span className="text-[16px] font-bold text-base-900 tabular-nums">
+                        {board.poolAmount.toLocaleString()}
+                        <span className="text-[13px] font-normal text-base-600"> Pool Amount</span>
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         ))}
       </div>
     </div>
   )
 }
+

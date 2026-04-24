@@ -22,7 +22,7 @@ export function LoginPasswordScreen() {
 
       {/* Logo */}
       <div className="flex flex-col items-center mb-[56px]">
-        <div className="w-[72px] h-[72px] rounded-2xl bg-[#035BFF] flex items-center justify-center shadow-elevation-2 mb-space-5">
+        <div className="w-[72px] h-[72px] rounded-2xl bg-[#004181] flex items-center justify-center shadow-elevation-2 mb-space-5">
           <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
             <circle cx="18" cy="18" r="12" stroke="white" strokeWidth="2.5" fill="none" />
             <circle cx="18" cy="18" r="4" fill="white" />
@@ -61,7 +61,7 @@ export function LoginPasswordScreen() {
           <button
             type="button"
             onClick={() => navigate('/login/otp')}
-            className="text-body-sm text-[#035BFF] font-medium hover:underline"
+            className="text-body-sm text-[#004181] font-medium hover:underline"
           >
             Forgot password?
           </button>
@@ -81,7 +81,7 @@ export function LoginPasswordScreen() {
           <button
             type="button"
             onClick={() => navigate('/login/otp')}
-            className="text-body-sm text-[#035BFF] font-medium hover:underline"
+            className="text-body-sm text-[#004181] font-medium hover:underline"
           >
             Sign in with OTP instead
           </button>

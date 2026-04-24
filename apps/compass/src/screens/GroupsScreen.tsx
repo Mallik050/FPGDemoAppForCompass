@@ -13,7 +13,7 @@ export function GroupsScreen() {
   return (
     <>
       {/* Top Bar */}
-      <div className="flex items-center justify-between px-space-5 h-[56px] shrink-0" style={{ background: '#EFF2F5' }}>
+      <div className="flex items-center justify-between px-space-5 h-[56px] shrink-0 bg-base-000 border-b border-base-300">
         <h1 className="text-heading-h3 text-base-900 font-bold">Groups</h1>
       </div>
 
@@ -31,7 +31,7 @@ export function GroupsScreen() {
               </div>
               <div className="flex flex-col items-end">
                 <span className="text-[10px] text-base-500 font-medium">Rank</span>
-                <span className="text-heading-h3 font-bold text-[#035BFF]">#{g.rank}</span>
+                <span className="text-heading-h3 font-bold text-[#004181]">#{g.rank}</span>
               </div>
             </div>
 
@@ -47,7 +47,7 @@ export function GroupsScreen() {
               </div>
               <div className="flex-1 h-1.5 rounded-full bg-base-200 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-[#035BFF] transition-all"
+                  className="h-full rounded-full bg-[#004181] transition-all"
                   style={{ width: `${Math.round((g.score / 5100) * 100)}%` }}
                 />
               </div>

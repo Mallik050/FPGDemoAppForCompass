@@ -142,7 +142,7 @@ export function ProfileScreen() {
         <div className="bg-base-000 rounded-[8px] px-space-5 py-[14px] border border-[#F5F5F4] flex flex-col gap-[12px]">
           <button type="button" className="flex items-center justify-between h-[32px] w-full hover:bg-base-100 rounded-md px-space-1 transition-colors">
             <span className="text-[14px] text-base-900">Order History</span>
-            <span className="bg-[#E0EDFE] text-[#1D4ED8] text-[12px] font-medium px-space-2 h-6 rounded-full flex items-center">
+            <span className="bg-[#E8F0F8] text-[#004181] text-[12px] font-medium px-space-2 h-6 rounded-full flex items-center">
               2 Orders
             </span>
           </button>

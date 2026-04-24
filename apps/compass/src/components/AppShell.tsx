@@ -56,11 +56,11 @@ function BottomNav() {
   return (
     <div
       className="flex items-center justify-around shrink-0 h-[76px] pb-[env(safe-area-inset-bottom)]"
-      style={{ background: '#E6EEFF' }}
+      style={{ background: '#004181' }}
     >
       {NAV_TABS.map(({ path, label, icon }) => {
         const active = location.pathname === path
-        const color = active ? '#035BFF' : '#8A8FA0'
+        const color = active ? '#FFFFFF' : 'rgba(255,255,255,0.5)'
         return (
           <button
             key={path}

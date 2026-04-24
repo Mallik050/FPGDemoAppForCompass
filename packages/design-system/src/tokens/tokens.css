@@ -24,13 +24,13 @@
   --color-base-800: #292524;   /* Dark */
   --color-base-900: #0C0A09;   /* Near Black */
 
-  /* ── COLOR: PRIMARY (blue) ─────────────────────────────── */
-  --color-primary-000: #E0EDFE; /* Tint */
-  --color-primary-100: #C9E0FE; /* Light */
-  --color-primary-200: #93C5FD; /* Link */
-  --color-primary-300: #3B82F6; /* Mid */
-  --color-primary-400: #1D4ED8; /* Base */
-  --color-primary-500: #172654; /* Dark */
+  /* ── COLOR: PRIMARY (FairPriceGroup blue) ─────────────── */
+  --color-primary-000: #E8F0F8; /* Tint */
+  --color-primary-100: #C5D8EE; /* Light */
+  --color-primary-200: #8FBAD9; /* Link */
+  --color-primary-300: #3584B5; /* Mid */
+  --color-primary-400: #004181; /* Base */
+  --color-primary-500: #003164; /* Dark */
 
   /* ── COLOR: SECONDARY (amber) ──────────────────────────── */
   --color-secondary-100: #FFF7ED; /* Tint */

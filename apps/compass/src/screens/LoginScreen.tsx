@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Button, Input } from '@compass/design-system'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Mail01Icon } from '@hugeicons/core-free-icons'
+import { FairPriceLogo } from '../components/FairPriceLogo'
 
 export function LoginScreen() {
   const navigate = useNavigate()
@@ -12,15 +13,17 @@ export function LoginScreen() {
     <div className="flex flex-col min-h-svh px-space-6 pt-[72px] pb-space-8" style={{ background: '#EFF2F5' }}>
       {/* Logo */}
       <div className="flex flex-col items-center mb-[56px]">
-        <div className="w-[72px] h-[72px] rounded-2xl bg-[#035BFF] flex items-center justify-center shadow-elevation-2 mb-space-5">
-          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-            <circle cx="18" cy="18" r="12" stroke="white" strokeWidth="2.5" fill="none" />
-            <circle cx="18" cy="18" r="4" fill="white" />
-            <path d="M18 6V4M18 32v-2M6 18H4M32 18h-2" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-          </svg>
+        <div
+          className="w-[80px] h-[80px] rounded-2xl flex items-center justify-center shadow-elevation-2 mb-space-5"
+          style={{ backgroundColor: '#004181' }}
+        >
+          <span className="text-[11px] font-black text-center leading-tight">
+            <span className="text-white block">FairPrice</span>
+            <span style={{ color: '#FF4444' }} className="block">Group</span>
+          </span>
         </div>
-        <h1 className="text-heading-h2 text-base-900 font-bold">Compass</h1>
-        <p className="text-body-md text-base-600 mt-space-1">Your sales performance hub</p>
+        <FairPriceLogo size="lg" />
+        <p className="text-body-md text-base-600 mt-space-2">Your sales performance hub</p>
       </div>
 
       {/* Card */}
@@ -70,7 +73,7 @@ export function LoginScreen() {
 
       <p className="text-center text-body-sm text-base-500 mt-space-6">
         New to Compass?{' '}
-        <span className="text-[#035BFF] font-medium">Contact your admin</span>
+        <span className="text-[#004181] font-medium">Contact your admin</span>
       </p>
     </div>
   )
